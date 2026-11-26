@@ -30,11 +30,44 @@ paginate: true
 
 ---
 
-## Web data: what to keep where?
+<style scoped>
+  section {
+    font-size: 22px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  h2 {
+    margin-bottom: 0;
+  }
+  p {
+    margin: 8px 0;
+  }
+  p:has(img) {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 12px 0;
+  }
+</style>
 
-- A site mixes data that changes through code (orders, users) with content that changes through editors (copy, images)
-- You already know two stores: relational (MySQL) and document (NoSQL)
-- Which store fits which kind of data?
+## SQL vs NoSQL
+
+Two pages: artist profile, order confirmation
+
+![h:420](./assets/artist_page_plain.png) ![h:420](./assets/ticket_checkout_plain.png)
+
+What is the underlying data in the page? Which database is a better fit?
+
+Come up with an answer and then discuss with a partner.
+
+---
+
+## Web data: which data storage option?
+
+- Often, **sites mix highly structured relational data with less structured data**. For instance, mixing order data and content data.
+- There are **downsides to putting variable, changing, loosely structured data in a SQL database** (brittle structure, high-risk database changes to accommodate new designs, etc.)
+- There are **downsides to putting structured transactional data in a NoSQL database**.
+- **We can use a hybrid approach.** We don't necessarily need to stick to one option.
 
 ---
 
@@ -44,9 +77,11 @@ paginate: true
   }
 </style>
 
-## Use case 1: artist profile
+## Artist profile
 
-Copy, a photo gallery, fields that differ per artist.
+Copy, a photo gallery, fields that differ per artist. Potentially a good fit for JSON/NoSQL.
+
+![bg contain right:50%](./assets/artist_page_plain.png)
 
 ```json
 {
@@ -58,16 +93,6 @@ Copy, a photo gallery, fields that differ per artist.
   "socials": { "instagram": "@novareyes" }
 }
 ```
-
-Another artist may have no gallery, a genre, or a video link.
-
-**SQL or NoSQL?**
-
-<div data-marpit-fragment>
-
-**NoSQL-style document**: loosely structured content, read as a whole.
-
-</div>
 
 ---
 
@@ -91,11 +116,11 @@ Another artist may have no gallery, a genre, or a video link.
   }
 </style>
 
-## Use case 2: ticket ordering
+## Ticket ordering
 
 ![bg contain right:40%](./assets/ticket_checkout.png)
 
-A user places an order containing tickets. The confirmation page reads all three tables.
+A user places an order containing tickets. The underlying data is highly structured and related.
 
 `users`
 
@@ -118,17 +143,9 @@ A user places an order containing tickets. The confirmation page reads all three
 | 100 | 10       | 42       | A12  | 35.00 |
 | 101 | 10       | 42       | A13  | 35.00 |
 
-**SQL or NoSQL?**
-
-<div data-marpit-fragment>
-
-**SQL (MySQL)**: related, transactional data that needs constraints and consistency.
-
-</div>
-
 ---
 
-## Answer: use both
+## Hybrid approach: connect the content to the entity
 
 - Transactional data (users, orders, tickets) → MySQL via PDO
 - Content (artist page: copy, media) → CMS
@@ -141,6 +158,68 @@ SELECT artist_entry_id FROM events WHERE id = 42;
 
 ---
 
+<!-- class: invert -->
+
+# A view of our data (CMS vs Admin Panel)
+
+---
+
+<!-- class: lead -->
+
+## Different data view requirements and users
+
+Often, we need to a way for users to change data without direct database access.
+
+**Editors** usually need to update content (like copy, descriptions, images).
+
+**Admins** often need more privileged access, to see orders, sales and customer data, etc.
+
+Using our previous example, **which user (admin/editor) needs access to which type of data**:
+
+- SQL for orders (admin/editor?)
+- NoSQL for content (admin/editor?)
+
+**Come up with an opinion then we'll vote and discuss.**
+
+---
+
+<style scoped>
+  section {
+    font-size: 22px;
+  }
+</style>
+
+## Admin panel vs CMS
+
+|              | Admin panel                                  | CMS                                            |
+| ------------ | -------------------------------------------- | ---------------------------------------------- |
+| **Manages**  | Relational core data (orders, users)         | Content (copy, media)                          |
+| **Schema**   | The database schema, where changes are risky | A content model that evolves with the business |
+| **Coupling** | Tied to core data                            | Decoupled from core data                       |
+| **Users**    | Admins and privileged users                  | Admins and editors                             |
+
+---
+
+## Admin panel
+
+![bg contain right:60%](./assets/admin_panel_orders.png)
+
+- A view on relational data (orders)
+- Users: admins and privileged users
+
+---
+
+## CMS
+
+![bg right:60% 90% drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/contentful_entry.png)
+
+- Update media, copy and other content
+- Flexible, decoupled from core data
+- Code must still handle and sync with model changes
+- Users: admins and editors
+
+---
+
 <style scoped>
   section {
     font-size: 18px;
@@ -150,9 +229,9 @@ SELECT artist_entry_id FROM events WHERE id = 42;
   }
 </style>
 
-## A CMS entry is a JSON document
+## A CMS entry can result in a JSON document
 
-![bg contain right:40%](./assets/artist_page.png)
+![bg contain right:50%](./assets/artist_page.png)
 
 What Contentful's Delivery API returns, shortened:
 
@@ -168,56 +247,19 @@ What Contentful's Delivery API returns, shortened:
 }
 ```
 
-- Same idea as a NoSQL document, but edited by people in a UI and delivered over an API
+Like a NoSQL/MongoDB document, but edited by people in a UI and delivered over an API
 
 ---
 
 <style scoped>
   section {
-    font-size: 22px;
+    font-size: 24px;
   }
 </style>
 
-## Admin panel vs. CMS
+## CMS options
 
-|              | Admin panel                                  | CMS                                            |
-| ------------ | -------------------------------------------- | ---------------------------------------------- |
-| **Manages**  | Relational core data (orders, users)         | Content (copy, media)                          |
-| **Schema**   | The database schema, where changes are risky | A content model that evolves with the business |
-| **Coupling** | Tied to core data                            | Decoupled from core data                       |
-| **Users**    | Admins and privileged users                  | Admins and editors                             |
-
----
-
-## Admin panel
-
-![bg contain right:50%](./assets/admin_panel_orders.png)
-
-- A view on relational data (orders)
-- Schema changes are risky: migrations and app code
-- Users: admins and privileged users
-
----
-
-## CMS
-
-![bg contain right:50%](./assets/contentful_entry.png)
-
-- Edit copy and media without a deploy
-- The content model evolves with the business
-- Decoupled from core data, so lower risk
-- But your code must handle model changes
-- Users: admins and editors
-
----
-
-<style scoped>
-  section {
-    font-size: 22px;
-  }
-</style>
-
-## Build vs. buy
+Some standard CMS options and major tradeoffs:
 
 **Custom (build it)**: full control and fits your schema · you build editor, media, roles, and upkeep
 **WordPress**: huge ecosystem, quick start · coupled theme/PHP stack, plugin and security upkeep
@@ -234,11 +276,12 @@ What Contentful's Delivery API returns, shortened:
 
 <!-- class: lead -->
 
-## Headless CMS
+## Headless CMS architecture
 
 ![bg contain right:50%](./assets/headless_cms.png)
 
-- "Headless" means content plus an API, with no built-in frontend
+- "Headless" means an application to manage content plus an API to retrieve it.
+  **The headless CMS doesn't display the content directly, only provides an interface for managing it.**
 - Editors work in the CMS UI; your PHP app fetches JSON
 - One content source can serve web, mobile, and more
 
@@ -250,18 +293,22 @@ What Contentful's Delivery API returns, shortened:
   }
 </style>
 
-## Why headless, and what it costs you
+## Headless CMS costs and benefits
 
-- Why:
-  - Your app stays in your stack (plain PHP)
-  - Editors publish without developers
-  - Hosted service, so there is no CMS server to run
-- Costs:
-  - Vendor lock-in for the content model and API
-  - API rate limits
-  - You build the whole frontend yourself
-  - Previewing drafts is more complex
-  - Free-tier limits
+![bg contain right:40%](./assets/balance_scale.jpg)
+
+### Benefits
+
+- Editors publish without developers
+- Hosted service, so there is no CMS server to run
+
+### Costs
+
+- Vendor lock-in for the content model and API
+- API rate limits
+- You build the whole frontend yourself
+- Previewing drafts is more complex
+- Free-tier limits
 
 ---
 
@@ -273,7 +320,13 @@ What Contentful's Delivery API returns, shortened:
 
 ## Model an Artist content type
 
-Content model → Create content type → Name `Artist`, API identifier `artist`
+![bg contain right:50%](./assets/artist_page.png)
+
+In Contentful, you need to model your content.
+
+Here is an example of content field types for artist page.
+
+Review docs for your own use case.
 
 | Field ID  | Type       | Settings         |
 | --------- | ---------- | ---------------- |
@@ -286,182 +339,277 @@ Content model → Create content type → Name `Artist`, API identifier `artist`
 
 ---
 
-## Field settings that matter
+<!-- class: invert -->
 
-- The field ID is what your PHP code uses, so don't rename it later
-- Required and Unique are validations, set when adding the field
-- Media "one file" returns one asset; "many files" returns a list
-- `genre` is optional, so some entries won't have it, and the code must cope
+# Contentful how to
 
 ---
 
-## What is a slug?
+<!-- class: lead -->
 
-- A URL-friendly version of a name: lowercase, hyphens, no spaces or special characters
-- `Nova Reyes` → `nova-reyes` → `/artists/nova-reyes`
-- Readable and good for SEO, unlike `/artists/4xYz...`
-- Must be unique, because the page looks the entry up by it
-- Keep it stable: changing a slug breaks existing links
+# Step 1, signup for Contentful
 
 ---
 
 <style scoped>
   section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 2, create a new content type
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/contentful_create_content_type.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 3, add fields
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/image.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 8px;
+  }
+  p:not(:has(img)) {
+    margin: 0 0 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 3, continued
+
+Add field validation where appropriate (uniqueness and required for `slug` in this example)
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/field_validation.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 4, save the content type
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/save_fields.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 5, add content
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/add_content.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 6, create and publish content
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/create_content.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 8px;
+  }
+  p:not(:has(img)) {
+    margin: 0 0 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 7, grab the entry ID
+
+After publishing your content, copy the entry ID
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/entry_id.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+  }
+</style>
+
+# Step 8, create API keys
+
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/create_api_keys.png)
+
+---
+
+<style scoped>
+  section {
+    padding: 40px 40px;
+    justify-content: flex-start;
     font-size: 22px;
   }
-</style>
-
-## Create, publish, get your keys
-
-1. Content → Add entry → Artist
-2. Fill in the fields, upload the photo and gallery
-3. Publish. The Delivery API only returns published entries
-4. Settings → API keys → Add API key
-5. Copy the Space ID and the Content Delivery API access token
-
-![width:1100px](./assets/contentful_api_keys.png)
-
----
-
-<style scoped>
-  section {
-    font-size: 18px;
+  h1 {
+    margin-bottom: 8px;
+  }
+  ul {
+    margin: 0 0 16px;
+  }
+  img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
   }
 </style>
 
-## Install the SDK
+# Step 9, set your environment variables
 
-```bash
-composer require contentful/contentful vlucas/phpdotenv
-```
+- Switch to the `contentful` branch
+- Set the Contentful variables in `.env` to the Space ID and Content Delivery API access token you created in Contentful
 
-- `contentful/contentful` also installs `contentful/rich-text`
-
-`.env`:
-
-```dotenv
-CONTENTFUL_SPACE_ID=your_space_id
-CONTENTFUL_DELIVERY_TOKEN=your_delivery_token
-```
-
-- **Don't commit `.env`**: add it to `.gitignore` and commit a `.env.example` without values
+![drop-shadow:0,6px,20px,rgba(0,0,0,0.35)](./assets/contentful_env_variables.png)
 
 ---
 
-<style scoped>
-  section {
-    font-size: 18px;
-  }
-</style>
+# Step 10, review PHP code integration
 
-## Create a client and query by content type
+In the `contentful` branch, review carefully the following files:
 
-```php
-<?php
-require __DIR__ . '/vendor/autoload.php';
-
-use Contentful\Delivery\Client;
-use Contentful\Delivery\Query;
-
-Dotenv\Dotenv::createImmutable(__DIR__)->load();
-
-$client = new Client(
-    $_ENV['CONTENTFUL_DELIVERY_TOKEN'],
-    $_ENV['CONTENTFUL_SPACE_ID']
-);
-
-$query = (new Query())
-    ->setContentType('artist')
-    ->where('fields.slug', $_GET['slug'] ?? '')
-    ->setLimit(1);
-
-$artist = $client->getEntries($query)->getItems()[0] ?? null;
-```
-
-- Coming from MySQL with an entry ID? Use `$client->getEntry($artistEntryId)`
+- app\src\Controllers\HomeController.php
+- app\src\Services\ContentfulService.php
+- app\src\Views\home\index.php
+  - _Pay special attention to the comments at the top and the code showing how contentful data is added to the view._
+  - _This week we are taking shortcuts with our index.html file. Normally, we break things out into reusable partials but we are deliberately keeping things simple for this exercise._
 
 ---
 
-<style scoped>
-  section {
-    font-size: 18px;
-  }
-</style>
+<!-- _class: invert -->
 
-## Render rich text
-
-```php
-use Contentful\RichText\Renderer;
-
-$renderer = new Renderer();
-
-echo '<h1>' . htmlspecialchars($artist->get('name')) . '</h1>';
-echo $renderer->render($artist->get('bio'));
-```
-
-- The SDK parses rich text into nodes; `Renderer` turns them into HTML
+# Workshop: Polderpit Hot Sauce
 
 ---
 
-<style scoped>
-  section {
-    font-size: 18px;
-  }
-</style>
+<!-- _paginate: false -->
 
-## Images with URL parameters
-
-```php
-use Contentful\Core\File\ImageOptions;
-
-$options = (new ImageOptions())
-    ->setWidth(800)
-    ->setFormat('webp')
-    ->setQuality(80);
-
-$photoUrl = $artist->get('photo')->getFile()->getUrl($options);
-// //images.ctfassets.net/...?w=800&fm=webp&q=80
-
-foreach ($artist->get('gallery') as $image) {
-    echo '<img src="https:' . $image->getFile()->getUrl($options) . '" alt="">';
-}
-```
-
-- The URL starts with `//`, so add `https:`. The Images API resizes and converts on the fly
+![bg](./assets/hot_sauce.png)
 
 ---
 
-<style scoped>
-  section {
-    font-size: 18px;
-  }
-</style>
+## Client brief, Polderpit Hot Sauce Co.
 
-## Handle missing fields
-
-```php
-if ($artist === null) {
-    http_response_code(404);
-    exit('Artist not found');
-}
-
-$genre = $artist->has('genre') ? $artist->get('genre') : null;
-
-if ($genre !== null) {
-    echo '<p>Genre: ' . htmlspecialchars($genre) . '</p>';
-}
-```
-
-- Optional fields may be empty, and editors can change the model
-- Check before rendering; never assume every field exists
+Polderpit is a tiny hot-sauce company started by two Inholland alumni in a shared kitchen near the Haarlem campus. They make three small-batch sauces: Dijkbreuk (mild, smoked paprika and stroopwafel syrup), Spaarne Inferno (medium, habanero and Dutch apple) and Code Red (extra hot, Carolina Reaper, "not tested on students"). Their web agency was supposed to deliver a landing page today. This morning the agency stopped answering their calls, and the Dutch Hot Sauce Convention opens in one hour. Polderpit has a booth there (stand 42) with a big QR code on the banner that currently leads nowhere. **They need a single landing page that works well on mobile, because almost everyone will open it by scanning the QR code with a sauce-covered hand explaining their story and showcasing their hot sauces.**
 
 ---
 
-## Recap
+## Workshop
 
-- Artist profile → loosely structured content → Contentful entry (a JSON document) → fetched with the PHP SDK
-- Ticket ordering → related, transactional data → MySQL via PDO
-- Linked by the Contentful entry ID
+Use the slides in the previous section and the code in the `contentful` branch to help you complete the assignment.
+
+- Divide into groups of 3-4
+- Within your group divide into two teams
+- One team is the editor team. They should get Contentful accounts setup and model the content.
+- The backend team should create a single-file, landing page (replace home/index.php) to display the content of the page.
+- **We will stop with about 30 minutes left of class so everyone can showcase their work**
+
+---
+
+## Tips
+
+- Start simple with the content: name (short text), bio (rich text), and photo (media/image) will align with the code setup that is already in the repo
+- Prompt for the HTML/CSS content of the homepage. The focus of this exercise is the integration not styling. Example prompt on the the next page. _Don't prompt for the integration. Do that on your own._
+- If you complete things quickly, add more complex content (like a gallery of images).
+
+---
+
+## Prompt example (you can change to your preference)
+
+Create a simple single page landing for a Haarlem based, small-batch hot-sauce company. The page must be responsive. Generate a single self-contained landing page (HTML and CSS only).
 
 ---
 
