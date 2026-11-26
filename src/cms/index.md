@@ -15,9 +15,7 @@ paginate: true
 
 <!-- class: invert -->
 
-# Content Management Systems
-
-Contentful + plain PHP
+# Content Management Systems (CMS)
 
 ---
 
@@ -25,10 +23,10 @@ Contentful + plain PHP
 
 ## What you'll learn
 
-- Decide what data goes in MySQL and what goes in a CMS
-- See how CMS content relates to NoSQL documents
-- Model and publish an Artist in Contentful
-- Fetch and render it from plain PHP
+- CMS vs and Admin Panel (structured and unstructured data)
+- Headless CMS: Contentful
+- How to: creating content, retrieving and displaying in PHP
+- Workshop: create a landing page
 
 ---
 
@@ -297,6 +295,16 @@ Content model → Create content type → Name `Artist`, API identifier `artist`
 
 ---
 
+## What is a slug?
+
+- A URL-friendly version of a name: lowercase, hyphens, no spaces or special characters
+- `Nova Reyes` → `nova-reyes` → `/artists/nova-reyes`
+- Readable and good for SEO, unlike `/artists/4xYz...`
+- Must be unique, because the page looks the entry up by it
+- Keep it stable: changing a slug breaks existing links
+
+---
+
 <style scoped>
   section {
     font-size: 22px;
@@ -305,13 +313,13 @@ Content model → Create content type → Name `Artist`, API identifier `artist`
 
 ## Create, publish, get your keys
 
-![bg contain right:50%](./assets/contentful_api_keys.png)
-
 1. Content → Add entry → Artist
 2. Fill in the fields, upload the photo and gallery
 3. Publish. The Delivery API only returns published entries
 4. Settings → API keys → Add API key
 5. Copy the Space ID and the Content Delivery API access token
+
+![width:1100px](./assets/contentful_api_keys.png)
 
 ---
 
