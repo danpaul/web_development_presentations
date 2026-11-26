@@ -23,7 +23,7 @@ paginate: true
 
 ## What you'll learn
 
-- CMS vs and Admin Panel (structured and unstructured data)
+- CMS vs. Admin Panel (structured and unstructured data)
 - Headless CMS: Contentful
 - How to: creating content, retrieving and displaying in PHP
 - Workshop: create a landing page
@@ -168,7 +168,7 @@ SELECT artist_entry_id FROM events WHERE id = 42;
 
 ## Different data view requirements and users
 
-Often, we need to a way for users to change data without direct database access.
+Often, we need a way for users to change data without direct database access.
 
 **Editors** usually need to update content (like copy, descriptions, images).
 
@@ -347,7 +347,7 @@ Review docs for your own use case.
 
 <!-- class: lead -->
 
-# Step 1, signup for Contentful
+# Step 1, sign up for Contentful
 
 ---
 
@@ -559,13 +559,13 @@ After publishing your content, copy the entry ID
 
 # Step 10, review PHP code integration
 
-In the `contentful` branch, review carefully the following files:
+In the `contentful` branch, carefully review the following files:
 
 - app\src\Controllers\HomeController.php
 - app\src\Services\ContentfulService.php
 - app\src\Views\home\index.php
   - _Pay special attention to the comments at the top and the code showing how contentful data is added to the view._
-  - _This week we are taking shortcuts with our index.html file. Normally, we break things out into reusable partials but we are deliberately keeping things simple for this exercise._
+  - _This week we are taking shortcuts with our index.php file. Normally, we break things out into reusable partials but we are deliberately keeping things simple for this exercise._
 
 ---
 
@@ -583,7 +583,7 @@ In the `contentful` branch, review carefully the following files:
 
 ## Client brief, Polderpit Hot Sauce Co.
 
-Polderpit is a tiny hot-sauce company started by two Inholland alumni in a shared kitchen near the Haarlem campus. They make three small-batch sauces: Dijkbreuk (mild, smoked paprika and stroopwafel syrup), Spaarne Inferno (medium, habanero and Dutch apple) and Code Red (extra hot, Carolina Reaper, "not tested on students"). Their web agency was supposed to deliver a landing page today. This morning the agency stopped answering their calls, and the Dutch Hot Sauce Convention opens in one hour. Polderpit has a booth there (stand 42) with a big QR code on the banner that currently leads nowhere. **They need a single landing page that works well on mobile, because almost everyone will open it by scanning the QR code with a sauce-covered hand explaining their story and showcasing their hot sauces.**
+Polderpit is a tiny hot-sauce company started by two Inholland alumni in a shared kitchen near the Haarlem campus. They make three small-batch sauces: Dijkbreuk (mild, smoked paprika and stroopwafel syrup), Spaarne Inferno (medium, habanero and Dutch apple) and Code Red (extra hot, Carolina Reaper, "not tested on students"). Their web agency was supposed to deliver a landing page today. This morning the agency stopped answering their calls, and the Dutch Hot Sauce Convention opens in one hour. Polderpit has a booth there (stand 42) with a big QR code on the banner that currently leads nowhere. **They need a single landing page that tells their story and showcases their hot sauces. It must work well on mobile, because almost everyone will open it by scanning the QR code with a sauce-covered hand.**
 
 ---
 
@@ -593,21 +593,21 @@ Use the slides in the previous section and the code in the `contentful` branch t
 
 - Divide into groups of 3-4
 - Within your group divide into two teams
-- One team is the editor team. They should get Contentful accounts setup and model the content.
-- The backend team should create a single-file, landing page (replace home/index.php) to display the content of the page.
+- One team is the editor team. They should set up Contentful account and model the content.
+- The backend team should create a single-file landing page (replace home/index.php) to display the content of the page.
 - **We will stop with about 30 minutes left of class so everyone can showcase their work**
 
 ---
 
 ## Tips
 
-- Start simple with the content: name (short text), bio (rich text), and photo (media/image) will align with the code setup that is already in the repo
-- Prompt for the HTML/CSS content of the homepage. The focus of this exercise is the integration not styling. Example prompt on the the next page. _Don't prompt for the integration. Do that on your own._
+- Start simple with the content: name (short text), bio (rich text), and photo (media/image) align with the code already in the repo
+- Prompt for the HTML/CSS content of the homepage. The focus of this exercise is the integration not styling. Example prompt on the next slide. _Don't prompt for the integration. Do that on your own._
 - If you complete things quickly, add more complex content (like a gallery of images).
 
 ---
 
-## Prompt example (you can change to your preference)
+## Prompt example (adjust to your preference)
 
 ```
 Create a simple single page landing for a Haarlem based, small-batch hot-sauce company. The page must be responsive. Generate a single self-contained landing page (HTML and CSS only) containing only these main items:
