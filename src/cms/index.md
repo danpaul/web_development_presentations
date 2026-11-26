@@ -609,15 +609,11 @@ Use the slides in the previous section and the code in the `contentful` branch t
 
 ## Prompt example (adjust to your preference)
 
-```
 Create a simple single page landing for a Haarlem based, small-batch hot-sauce company. The page must be responsive. Generate a single self-contained landing page (HTML and CSS only) containing only these main items:
 
 - name (the name of the hot sauce company)
 - bio (rich text description of the company)
-- photo (featured hero image hero)
-
-Generate a single block of html
-```
+- photo (featured hero image)
 
 ---
 
