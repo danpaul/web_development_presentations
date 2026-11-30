@@ -617,6 +617,16 @@ Create a simple single page landing for a Haarlem based, small-batch hot-sauce c
 
 ---
 
+## Demo
+
+During the 5 minute (max) demo, show the following:
+
+- The content page in Contentful
+- The code integration
+- Show and describe one challenge you faced
+
+---
+
 <!-- class: invert -->
 
 # Questions?
