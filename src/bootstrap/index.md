@@ -106,13 +106,12 @@ Review of last lecture (partial views):
 
 ## Activity: quick start!
 
-- Use the boilerplate repo's `bootstrap-exercise` branch.
-  - Alternatively, if you have a collection of items in your own controller that is ready to be displayed, you can use your assignment code.
 - Go to the Bootstrap quickstart guide:
-  - [getbootstrap.com/docs/5.3/getting-started/introduction](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
-- Use it to add Bootstrap CSS and JS to your page.
-- Refresh the page in the browser. Do you notice any differences?
-- Explore the Bootstrap docs
+  - [getbootstrap.com/docs/5.3/getting-started/introduction](https://getbootstrap.com/
+    docs/5.3/getting-started/introduction/)
+- Read the guide, answer the questions:
+  - What do we need to add to our page template to get Boostrap working?
+  - Where should we add those things?
 
 ---
 
@@ -122,11 +121,15 @@ Review of last lecture (partial views):
   }
 </style>
 
-## What did we just paste? CDN links and privacy
+## Load Bootstrap CSS via a CDN
 
 ```html
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.x/dist/css/bootstrap.min.css"
-      rel="stylesheet" integrity="sha384-..." crossorigin="anonymous">
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.x/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-..."
+  crossorigin="anonymous"
+/>
 ```
 
 - `integrity`: a hash of the file. The browser refuses the file if the CDN serves something different (Subresource Integrity).
@@ -134,6 +137,27 @@ Review of last lecture (partial views):
 - Every file loaded from a third-party CDN sends the visitor's IP address to that party.
   - In 2022 a German court fined a website for loading Google Fonts this way without consent.
 - Alternative: download Bootstrap and serve it from your own server. More on GDPR at the end of this lecture.
+
+---
+
+<style scoped>
+  section {
+    font-size: 22px;
+  }
+</style>
+
+## When do you need Bootstrap's JavaScript?
+
+The quickstart also adds a `<script>` tag. You only need it for components that _do_ something when you interact with them.
+
+| CSS only: no script needed                     | Needs `bootstrap.bundle.min.js`                         |
+| ---------------------------------------------- | ------------------------------------------------------- |
+| Grid, utilities, buttons, cards, tables, forms | Navbar toggler (collapse), dropdowns, modals, carousels |
+| Alerts, badges, list groups                    | Tooltips, popovers, toasts, dismissible alerts          |
+
+- Rule of thumb: if the markup has `data-bs-*` attributes (`data-bs-toggle`, `data-bs-target`), it needs the script.
+- Tooltips and popovers are opt-in: you also turn them on with a line of your own JavaScript.
+- Put the `<script>` just before `</body>`, so the page content loads first.
 
 ---
 
@@ -177,6 +201,9 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
       <td>Clark</td>
       <td>Kent</td>
       ...
+    </tr>
+  </tbody>
+</table>
 ```
 
 ---
@@ -201,57 +228,30 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
     <span class="badge rounded-pill bg-primary float-end">145</span>
   </a>
   <a href="#" class="list-group-item list-group-item-action">
-    <i class="bi-music-note-beamed"></i> Music
-    ...
+    <i class="bi-music-note-beamed"></i> Music ...</a
+  >
+</div>
 ```
 
 ---
 
-## Demo
+## Activity: Bootstrap components doc review
 
-![bg contain right:48%](./assets/form_validation_demo.png)
+Spend 5 minutes exploring Bootstrap components:
 
-- Add Bootstrap to a page (CDN link)
-- Tour components
-- Add some elements
-- Explore some classes
-- Create a decent looking login form with validation
+[https://getbootstrap.com/docs/6.0/components/accordion/](https://getbootstrap.com/docs/6.0/components/accordion/)
 
-<!-- Demo code: http://localhost/bootstrap_demo.php -->
+Which would you use to...
 
----
-
-<style scoped>
-  section {
-    font-size: 24px;
-  }
-  p:has(img) {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 30px;
-  }
-</style>
-
-## Activity: create a product card
-
-- Update the loop in `app/src/Views/product/index.php`
-- Using the Bootstrap card docs, create a product card:
-  - [getbootstrap.com/docs/5.3/components/card](https://getbootstrap.com/docs/5.3/components/card/)
-- Bonus: add a hero section to the top of the page
-  - [getbootstrap.com/docs/5.3/examples/heroes](https://getbootstrap.com/docs/5.3/examples/heroes/)
-  - The source of all examples can be downloaded from the examples page.
-
-![h:260 Basic product card](./assets/product_card_basic.png) ![h:260 Styled product card with category, price and rating](./assets/product_card_styled.png) ![h:200 Hero section](./assets/hero_section.jpg)
+- display a temporary message to the user that automatically goes away?
+- alert the user that an error occurred?
+- show user's place in a hierarchy of navigation?
 
 ---
 
-## Demo: product card
+## Bootstrap forms
 
-- Goal: move the card markup into a partial view and render it once per product in the loop.
-- Partial: `app/src/Views/partials/product_card.php`
-
-<!-- app/src/Views/partials/product_card.php -->
+![bg contain right:50%](./assets/form_validation_demo.png)
 
 ---
 
@@ -266,17 +266,22 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
 ```html
 <div class="mb-3">
   <label for="email" class="form-label">Email address</label>
-  <input type="email" class="form-control" id="email" name="email">
+  <input type="email" class="form-control" id="email" name="email" />
 </div>
 
 <div class="form-floating mb-3">
-  <input type="password" class="form-control" id="password" placeholder="Password">
+  <input
+    type="password"
+    class="form-control"
+    id="password"
+    placeholder="Password"
+  />
   <label for="password">Password</label>
 </div>
 
 <div class="input-group mb-3">
   <span class="input-group-text">€</span>
-  <input type="number" class="form-control" name="price">
+  <input type="number" class="form-control" name="price" />
 </div>
 ```
 
@@ -295,7 +300,7 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
 
 ```html
 <form class="needs-validation" novalidate>
-  <input type="email" class="form-control is-invalid" id="email" required>
+  <input type="email" class="form-control is-invalid" id="email" required />
   <div class="invalid-feedback">Please enter a valid email address.</div>
 </form>
 ```
@@ -317,7 +322,7 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
 
 ---
 
-<!-- class: lead -->
+class: lead
 
 <style scoped>
   section {
@@ -337,7 +342,7 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
 
 ---
 
-## Demo: Bootstrap grid
+## Bootstrap breakpoints
 
 ![bg contain right:35%](./assets/breakpoints.png)
 
@@ -363,13 +368,11 @@ Goal: build a layout that changes from 1 to 2 to 4 columns as the screen gets wi
 ```html
 <body class="p-4 container">
   <div class="row">
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-      Column 1
-    </div>
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-      Column 2
-    </div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">Column 1</div>
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">Column 2</div>
     ...
+  </div>
+</body>
 ```
 
 - `container` / `container-fluid`: wraps everything, sets width and padding
@@ -393,6 +396,7 @@ Goal: build a layout that changes from 1 to 2 to 4 columns as the screen gets wi
 
 ---
 
+<!--
 ## Activity: implement a page layout
 
 ![bg contain right:25%](./assets/page_layout_desktop.png)
@@ -414,32 +418,7 @@ Goal: build a layout that changes from 1 to 2 to 4 columns as the screen gets wi
 - What was easy?
 - What was difficult?
 
----
-
-<style scoped>
-  section {
-    font-size: 24px;
-  }
-</style>
-
-## Assignment 1: grid layout
-
-![bg contain right:45%](./assets/assignment_grid_layout.png)
-
-- Use the grid system to create this page (don't use an LLM for this one)
-  - LLMs are fine for explaining docs or error messages, after you have tried it yourself.
-- Lorem ipsum text was generated using [lipsum.com](https://lipsum.com)
-- The only custom CSS used is:
-
-```css
-div {
-  border: 1px solid black;
-}
-```
-
-- **Hand in:** TODO · **Deadline:** TODO · **Assessed on:** TODO · **Graded:** TODO
-
----
+--- -->
 
 ## Note: mobile-friendliness and search ranking
 
@@ -529,11 +508,15 @@ div {
 ```html
 <!-- Without breakpoints -->
 <div class="m-3 p-3 bg-primary text-white rounded">m-3 p-3</div>
-<div class="mt-4 mb-1 ms-5 me-2 p-2 bg-success text-white rounded">mt-4 mb-1 ms-5 me-2 p-2</div>
+<div class="mt-4 mb-1 ms-5 me-2 p-2 bg-success text-white rounded">
+  mt-4 mb-1 ms-5 me-2 p-2
+</div>
 
 <!-- With breakpoints -->
 <div class="p-2 p-md-4 bg-warning rounded">p-2 on mobile, p-md-4 on md+</div>
-<div class="mt-1 mt-lg-5 p-2 bg-info rounded">mt-1 on mobile, mt-lg-5 on lg+</div>
+<div class="mt-1 mt-lg-5 p-2 bg-info rounded">
+  mt-1 on mobile, mt-lg-5 on lg+
+</div>
 ```
 
 ---
@@ -555,7 +538,7 @@ What does `px-md-3` do below `md`? And from `md` up?
 
 ---
 
-<style scoped>
+<!-- <style scoped>
   section {
     font-size: 22px;
   }
@@ -570,36 +553,8 @@ What does `px-md-3` do below `md`? And from `md` up?
 
 ![w:600 Modal docs: "Use Bootstrap's JavaScript modal plugin..."](./assets/modal_docs.png)
 
----
-
-## Assignment 2: responsive store page
-
-- Preparation:
-  - Clone the starter project from: [github.com/ahrnuld/bootstrap-starter](https://github.com/ahrnuld/bootstrap-starter)
-- Then:
-  - We will add a navbar with a hamburger menu (requires JavaScript)
-  - Add a nice banner that welcomes the visitor to the page
-- **Hand in:** TODO · **Deadline:** TODO · **Assessed on:** TODO · **Graded:** TODO
-
----
-
-<style scoped>
-  p:has(img) {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 20px;
-  }
-</style>
-
-## Assignment 2: responsive store page
-
-Turn `index.php` into a responsive webpage that is usable on mobile phone, tablet, laptop and desktop screen. Feel free to add custom CSS in `style.css` to get those details looking perfect.
-
-![h:380 Store on mobile](./assets/store_mobile.png) ![h:290 Store on laptop](./assets/store_laptop.png) ![h:260 Store on desktop](./assets/store_desktop.png)
-
----
-
+--- -->
+<!--
 <style scoped>
   section {
     font-size: 22px;
@@ -632,7 +587,7 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 }
 ```
 
----
+--- -->
 
 <style scoped>
   section {
@@ -644,7 +599,7 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 
 ![bg contain right:38%](./assets/social_icons.png)
 
-- For icons (like the social media icons) use Bootstrap Icons: same ecosystem, no account needed.
+- For icons (like social media icons) use Bootstrap Icons: same ecosystem, no account needed.
   - [icons.getbootstrap.com](https://icons.getbootstrap.com/)
   - Use the icon font, or copy the SVG into a partial, e.g. `app/src/Views/partials/icons`
 - Can you make the icons highlight when you mouse over them?
@@ -669,8 +624,12 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 <div class="alert alert-danger">Something went wrong.</div>
 
 <!-- Tailwind -->
-<div class="m-4 p-4 bg-red-200 border border-red-400 rounded-lg">Something went wrong.</div>
+<div class="m-4 p-4 bg-red-200 border border-red-400 rounded-lg">
+  Something went wrong.
+</div>
 ```
+
+---
 
 ---
 
@@ -719,13 +678,21 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 ## Bootstrap's accessibility helpers
 
 ```html
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-        data-bs-target="#nav" aria-controls="nav" aria-expanded="false"
-        aria-label="Toggle navigation">
+<button
+  class="navbar-toggler"
+  type="button"
+  data-bs-toggle="collapse"
+  data-bs-target="#nav"
+  aria-controls="nav"
+  aria-expanded="false"
+  aria-label="Toggle navigation"
+>
   <span class="navbar-toggler-icon"></span>
 </button>
 
-<a href="/cart"><i class="bi-cart"></i><span class="visually-hidden">Shopping cart</span></a>
+<a href="/cart"
+  ><i class="bi-cart"></i><span class="visually-hidden">Shopping cart</span></a
+>
 ```
 
 - `visually-hidden`: hidden on screen, but read by screen readers
@@ -745,6 +712,78 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
   - [business.gov.nl: How to make your business GDPR compliant](https://business.gov.nl/running-your-business/legal-matters/how-to-make-your-business-gdpr-compliant/#art:gdpr-in-practice)
 
 <!-- Before collecting user data, be aware of these rules and seek additional guidance where appropriate. Basic compliance for the assignment: only collect data you need, store data securely, etc. -->
+
+---
+
+<!-- _class: invert -->
+
+# Workshop: Polderpit Hot Sauce, part 2
+
+---
+
+<!-- _paginate: false -->
+
+![bg](./assets/hot_sauce_devs_quit.png)
+
+---
+
+<style scoped>
+  section {
+    font-size: 24px;
+  }
+</style>
+
+## The story continues
+
+- Thanks to your landing page, Polderpit sold out at stand 42.
+- With the profits they hired a developer team to build a real site: an overview of all sauces and a detail page per sauce.
+- The developers finished the backend. Meanwhile, the founders discovered AI coding tools and kept pushing generated "improvements" straight to `main`.
+- The last one, "✨ AI cleaned up HTML", stripped every Bootstrap class from four views.
+- The developers quit. The backend still works, but the site looks like it is 1996.
+- **Polderpit needs your team to restore the look of the site.**
+
+---
+
+<style scoped>
+  section {
+    font-size: 22px;
+  }
+</style>
+
+## Workshop: setup
+
+- In the boilerplate repo, run `git fetch`, switch to the `bootstrap_hot_sauce_exercise` branch and run `docker compose up`
+- Work in groups of 4. Each student restores one part, in their own file:
+
+| Student | Part                         | File                                       |
+| ------- | ---------------------------- | ------------------------------------------ |
+| 1       | Landing page hero            | `app/src/Views/partials/hero.php`          |
+| 2       | Landing page layout and grid | `app/src/Views/hot-sauces/index.php`       |
+| 3       | Product card                 | `app/src/Views/partials/hot-sauce-card.php` |
+| 4       | Product detail page          | `app/src/Views/hot-sauces/show.php`        |
+
+- Rules: Bootstrap classes only (no custom CSS), keep the `htmlspecialchars` escaping, don't change PHP logic
+- The assignment lists the task, the Bootstrap docs you need and a target screenshot for each part
+
+---
+
+## No AI today
+
+- An AI tool could add these classes in seconds. That is exactly how Polderpit got here.
+- Use this exercise to find your way around the Bootstrap docs:
+  - Each part links the doc pages you need
+  - Use DevTools to inspect what a class does
+- Knowing the docs is what lets you judge (and fix) what a tool produces later.
+
+---
+
+## Showcase
+
+We stop about 20 minutes before the end of class. Each group shows:
+
+- The restored site on desktop and in a phone-sized viewport (DevTools device mode)
+- One class you found in the docs that you didn't know before
+- One part that was harder than expected
 
 ---
 
