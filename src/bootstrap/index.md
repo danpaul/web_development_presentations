@@ -31,7 +31,6 @@ By the end of this lecture you can:
 - Build a responsive page layout with the Bootstrap grid
 - Style elements with Bootstrap utility classes (spacing, flexbox)
 - Explain when Bootstrap needs its JavaScript bundle
-- Apply basic accessibility (WCAG) and privacy (GDPR) checks to your pages
 
 ---
 
@@ -44,20 +43,6 @@ By the end of this lecture you can:
 - Utilities
 - JavaScript and icons
 - Other CSS frameworks
-- Accessibility and privacy
-
----
-
-## Activity: review and warm up
-
-Review of last lecture (partial views):
-
-- In the boilerplate repo, run `git fetch` and then switch to the `bootstrap-exercise` branch: [github.com/danpaul/web_development_1_boilerplate](https://github.com/danpaul/web_development_1_boilerplate)
-  - Alternatively, switch to the branch on GitHub and download a zip
-- Run `docker-compose up`
-- Review the routes, controller, models and view models
-- Improve the main view (`app/src/Views/product/index.php`) by moving the header and footer sections into partial view files.
-- Today, these partials will hold the navbar and footer we build with Bootstrap.
 
 ---
 
@@ -104,24 +89,13 @@ Review of last lecture (partial views):
 
 ---
 
-## Activity: quick start!
-
-- Go to the Bootstrap quickstart guide:
-  - [getbootstrap.com/docs/5.3/getting-started/introduction](https://getbootstrap.com/
-    docs/5.3/getting-started/introduction/)
-- Read the guide, answer the questions:
-  - What do we need to add to our page template to get Boostrap working?
-  - Where should we add those things?
-
----
-
 <style scoped>
   section {
     font-size: 22px;
   }
 </style>
 
-## Load Bootstrap CSS via a CDN
+## Load Bootstrap CSS via a CDN (privacy considerations)
 
 ```html
 <link
@@ -133,10 +107,10 @@ Review of last lecture (partial views):
 ```
 
 - `integrity`: a hash of the file. The browser refuses the file if the CDN serves something different (Subresource Integrity).
-- `crossorigin="anonymous"`: fetch the file without cookies; needed for the integrity check on another domain.
+- `crossorigin="anonymous"`: makes a CORS request, so the browser can read the file from the CDN and check its hash. No cookies are sent.
 - Every file loaded from a third-party CDN sends the visitor's IP address to that party.
   - In 2022 a German court fined a website for loading Google Fonts this way without consent.
-- Alternative: download Bootstrap and serve it from your own server. More on GDPR at the end of this lecture.
+- Alternative: download Bootstrap and serve it from your own server.
 
 ---
 
@@ -239,13 +213,13 @@ Bootstrap styles components like form controls, tables and lists. Add one class:
 
 Spend 5 minutes exploring Bootstrap components:
 
-[https://getbootstrap.com/docs/6.0/components/accordion/](https://getbootstrap.com/docs/6.0/components/accordion/)
+[https://getbootstrap.com/docs/5.3/components/accordion/](https://getbootstrap.com/docs/5.3/components/accordion/)
 
 Which would you use to...
 
 - display a temporary message to the user that automatically goes away?
 - alert the user that an error occurred?
-- show user's place in a hierarchy of navigation?
+- show the user's place in a hierarchy of navigation?
 
 ---
 
@@ -285,7 +259,7 @@ Which would you use to...
 </div>
 ```
 
-- Every input gets a `<label>` with a matching `for`/`id`. This is also a WCAG requirement (see the end of this lecture).
+- Every input gets a `<label>` with a matching `for`/`id`.
 - [getbootstrap.com/docs/5.3/forms/overview](https://getbootstrap.com/docs/5.3/forms/overview/)
 
 ---
@@ -322,7 +296,7 @@ Which would you use to...
 
 ---
 
-class: lead
+<!-- class: lead -->
 
 <style scoped>
   section {
@@ -533,7 +507,7 @@ What does `px-md-3` do below `md`? And from `md` up?
 
 ![bg contain right:35%](./assets/read_the_docs.gif)
 
-- There are many other Bootstrap utilities and components. Spend some time reviewing the docs now and as you need to add additional UI components to your site.
+- There are many other Bootstrap utilities and components. Review the docs now, and again whenever you need more UI components for your site.
 - For standard UI functionality, you should have most of what you need here. Don't reinvent the wheel!
 
 ---
@@ -615,7 +589,7 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 
 ## Other CSS frameworks
 
-- There are other CSS frameworks out there, such as Foundation, Materialize, Bulma and more.
+- There are other CSS frameworks out there, such as Foundation, Materialize and Bulma.
 - A popular choice is [tailwindcss.com](https://tailwindcss.com/).
 - Tailwind works by providing utility classes for everything, instead of complete components like Bootstrap.
 
@@ -628,90 +602,6 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
   Something went wrong.
 </div>
 ```
-
----
-
----
-
-## Accessibility
-
-- A responsive site that works on all devices is already a step toward accessibility.
-- Accessibility is an ethical choice, and often a legal requirement.
-  - The European Accessibility Act (in force since 28 June 2025) requires many consumer websites and apps in the EU to be accessible.
-- The standard guidelines are the Web Content Accessibility Guidelines (WCAG), currently version 2.2.
-
----
-
-## WCAG at a glance
-
-![bg contain right:60%](./assets/wcag_guidelines.png)
-
-[w3.org/WAI/standards-guidelines/wcag/glance](https://www.w3.org/WAI/standards-guidelines/wcag/glance/)
-
----
-
-## WCAG for your assignment
-
-- Although full compliance with WCAG is outside the scope of this class, awareness of these guidelines and making an effort to comply is important.
-- The following checklist is a good starting point.
-- As part of your final assignment, you should try to implement checklist items and document in your README if you have made additional steps toward WCAG compliance.
-
----
-
-## WCAG basics checklist
-
-- Use semantic HTML (headings `<h1>`–`<h6>`, `<nav>`, `<main>`, `<article>`)
-- Properly label form inputs (`<label>` with `for` attributes)
-- Avoid empty links or buttons
-- Use descriptive alt texts for images
-- Text can be resized to 200% without breaking the layout (WCAG 2.2, SC 1.4.4)
-- Normal text has a contrast ratio of at least 4.5:1 (SC 1.4.3)
-
----
-
-<style scoped>
-  section {
-    font-size: 24px;
-  }
-</style>
-
-## Bootstrap's accessibility helpers
-
-```html
-<button
-  class="navbar-toggler"
-  type="button"
-  data-bs-toggle="collapse"
-  data-bs-target="#nav"
-  aria-controls="nav"
-  aria-expanded="false"
-  aria-label="Toggle navigation"
->
-  <span class="navbar-toggler-icon"></span>
-</button>
-
-<a href="/cart"
-  ><i class="bi-cart"></i><span class="visually-hidden">Shopping cart</span></a
->
-```
-
-- `visually-hidden`: hidden on screen, but read by screen readers
-- Keep the ARIA attributes from the docs' examples when you copy them
-- Custom theme colours can break the contrast rules: check them
-
----
-
-## GDPR and ePrivacy Directive
-
-- GDPR and the ePrivacy Directive set rules on:
-  - what user data you may collect
-  - how you store it
-  - which permissions you need first
-- Remember the CDN slide: loading third-party files also shares data.
-- Final assignment: review the Dutch GDPR guidelines, ensure basic compliance and document it in your README.
-  - [business.gov.nl: How to make your business GDPR compliant](https://business.gov.nl/running-your-business/legal-matters/how-to-make-your-business-gdpr-compliant/#art:gdpr-in-practice)
-
-<!-- Before collecting user data, be aware of these rules and seek additional guidance where appropriate. Basic compliance for the assignment: only collect data you need, store data securely, etc. -->
 
 ---
 
@@ -746,24 +636,34 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 
 <style scoped>
   section {
-    font-size: 22px;
+    font-size: 20px;
   }
 </style>
 
-## Workshop: setup
+![bg contain right:30% Finished Polderpit Hot Sauce Co. landing page](./assets/poldepit.png)
+
+## Workshop: overview
 
 - In the boilerplate repo, run `git fetch`, switch to the `bootstrap_hot_sauce_exercise` branch and run `docker compose up`
-- Work in groups of 4. Each student restores one part, in their own file:
+- Work in groups of 3/4. Everyone restores one part, in their own file:
 
-| Student | Part                         | File                                       |
-| ------- | ---------------------------- | ------------------------------------------ |
-| 1       | Landing page hero            | `app/src/Views/partials/hero.php`          |
-| 2       | Landing page layout and grid | `app/src/Views/hot-sauces/index.php`       |
-| 3       | Product card                 | `app/src/Views/partials/hot-sauce-card.php` |
-| 4       | Product detail page          | `app/src/Views/hot-sauces/show.php`        |
+| Student | Part                                      | File                                        |
+| ------- | ----------------------------------------- | ------------------------------------------- |
+| 1       | Landing page hero                         | `app/src/Views/partials/hero.php`           |
+| 2       | Landing page layout and grid              | `app/src/Views/hot-sauces/index.php`        |
+| 3       | Product card                              | `app/src/Views/partials/hot-sauce-card.php` |
+| 4       | Product detail page (only for 4th member) | `app/src/Views/hot-sauces/show.php`         |
 
 - Rules: Bootstrap classes only (no custom CSS), keep the `htmlspecialchars` escaping, don't change PHP logic
 - The assignment lists the task, the Bootstrap docs you need and a target screenshot for each part
+
+---
+
+## Assignment details
+
+Let's review `./assignment.md` in the `bootstrap_hot_sauce_exercise` branch.
+
+_Press Ctrl + Shift + V for a formatted view_
 
 ---
 
@@ -779,19 +679,7 @@ Small, left-floating images on mobile; centred images from `md` (768px) up:
 
 ## Showcase
 
-We stop about 20 minutes before the end of class. Each group shows:
-
-- The restored site on desktop and in a phone-sized viewport (DevTools device mode)
-- One class you found in the docs that you didn't know before
-- One part that was harder than expected
-
----
-
-## Homework
-
-- Pick a CSS framework for your individual assignment, and create HTML pages for your functionality.
-- You now have the tooling to create almost all of your final assignment.
-- Build on the backend CRUD functionality you have in place already and start providing layout and style using Bootstrap or a similar framework.
+We will work for 45 minutes then spend 15 minutes to share results.
 
 ---
 
@@ -801,7 +689,6 @@ We stop about 20 minutes before the end of class. Each group shows:
 - Columns and utilities are mobile first: a breakpoint class applies from that size up.
 - Utility classes (spacing, flexbox) replace most custom CSS.
 - Use `bootstrap.bundle.min.js` for components that need JavaScript.
-- Check accessibility (labels, alt text, contrast, resizing) and privacy (CDNs, data you collect).
 
 ---
 
