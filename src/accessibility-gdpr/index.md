@@ -110,14 +110,14 @@ table { font-size: 22px; }
 
 ## What's new in WCAG 2.2 (A/AA)
 
-| SC     | Name                              | Level | Meaning                                        |
-| ------ | --------------------------------- | ----- | ---------------------------------------------- |
-| 2.4.11 | Focus Not Obscured (Minimum)      | AA    | Focus not hidden by sticky headers or banners   |
-| 2.5.7  | Dragging Movements                | AA    | Offer a non-drag alternative                   |
-| 2.5.8  | Target Size (Minimum)             | AA    | Targets at least 24×24 CSS px (with exceptions) |
-| 3.2.6  | Consistent Help                   | A     | Help in the same place on every page           |
-| 3.3.7  | Redundant Entry                   | A     | Don't make users re-type information           |
-| 3.3.8  | Accessible Authentication (Min.)  | AA    | No cognitive tests to log in                   |
+| SC     | Name                             | Level | Meaning                                         |
+| ------ | -------------------------------- | ----- | ----------------------------------------------- |
+| 2.4.11 | Focus Not Obscured (Minimum)     | AA    | Focus not hidden by sticky headers or banners   |
+| 2.5.7  | Dragging Movements               | AA    | Offer a non-drag alternative                    |
+| 2.5.8  | Target Size (Minimum)            | AA    | Targets at least 24×24 CSS px (with exceptions) |
+| 3.2.6  | Consistent Help                  | A     | Help in the same place on every page            |
+| 3.3.7  | Redundant Entry                  | A     | Don't make users re-type information            |
+| 3.3.8  | Accessible Authentication (Min.) | AA    | No cognitive tests to log in                    |
 
 <p class="small">Also: 4.1.1 Parsing was removed in WCAG 2.2.</p>
 
@@ -178,12 +178,13 @@ pre { font-size: 20px; }
 <button type="submit">Send</button>
 
 <label for="email">Email</label>
-<input id="email" type="email"
-       autocomplete="email" />
+<input id="email" type="email" autocomplete="email" />
 
-<img src="team.jpg"
-     alt="Our five-person support
-          team in the office" />
+<img
+  src="team.jpg"
+  alt="Our five-person support
+          team in the office"
+/>
 ```
 
 </div>
@@ -224,11 +225,90 @@ Then point out what it misses: alt="image" passes the automated check but is mea
 - Transparency (Art. 13): privacy notice where data is collected
 - Security (Art. 32): HTTPS, hashed passwords, least privilege
 
-<!-- Notes: (≈1.5 min) Example: does a newsletter signup need a birth date and phone number? No: an email address is enough. Every extra field is data you have to justify, secure, and possibly delete or hand over on request. Privacy by default: the most privacy-friendly setting is the default (e.g. marketing opt-in unticked, profile private). Transparency: link the privacy notice right next to the form, not only in the footer of another page. Security: HTTPS everywhere, hash passwords with bcrypt/argon2 (never plain or MD5), give database users only the rights they need. -->
+<!-- Notes: (≈1.5 min) Example: does a newsletter signup need a birth date and phone number? No: an email address is enough. Every extra field is data you have to justify, secure, and possibly delete or hand over on request. Privacy by default: the most privacy-friendly setting is the default (e.g. marketing opt-in unticked, profile private). Transparency: link the privacy notice right next to the form, not only in the footer of another page. Security: HTTPS everywhere, hash passwords with bcrypt/argon2 (never plain or MD5), give database users only the rights they need. The next five slides take these one at a time. -->
+
+---
+
+## Lawful basis: why may you process this?
+
+- Six bases (Art. 6(1)): consent, contract, legal obligation, vital interests, public task, legitimate interests
+- Pick the basis **per purpose**, before you build
+- Order form → _contract_; newsletter → _consent_
+- Consent? Store proof: who, when, what text (Art. 7(1))
+
+```html
+<label><input type="checkbox" name="newsletter" /> Send me the newsletter</label>
+```
+
+<!-- Notes: (≈1.5 min) Most sites only need two bases. Data you need to deliver what the user asked for (the delivery address for an order) falls under contract. Anything extra, like marketing email, usually needs consent, and that consent must be separate: don't bundle "I accept the terms and want the newsletter" into one checkbox. Art. 7(1) says the controller must be able to demonstrate consent, so in code that means storing a consent record (user/email, timestamp, the wording shown, and how it was given) and supporting withdrawal. Legitimate interests is not a free pass: it requires a balancing test and the user can object. -->
+
+---
+
+## Data minimisation: collect only what you need
+
+- Every field needs a purpose: no purpose → no field
+- Optional fields clearly marked, not required by default
+- Logs and analytics: truncate or drop IP addresses
+- Delete when the purpose ends (storage limitation, Art. 5(1)(e))
+
+<div class="bad">
+
+Newsletter form: name, email, phone, birth date, gender
+
+</div>
+<div class="good">
+
+Newsletter form: email
+
+</div>
+
+<!-- Notes: (≈1.5 min) Minimisation applies to everything you store, not only forms: server logs, error-tracking payloads (do your Sentry events include the full request body with passwords?), analytics, backups. Storage limitation is the time dimension of the same idea: build a retention rule into the system (e.g. a scheduled job that deletes unconfirmed signups after 30 days or anonymises old orders) instead of keeping everything forever. Less data also means less damage in a breach and less work for access and erasure requests. -->
+
+---
+
+## Privacy by design and by default
+
+- **By design:** privacy decided at the start, not patched before launch
+- **By default:** the most private option is the starting state
+- Marketing checkboxes unticked; profiles private
+- Pseudonymise where you can (IDs instead of names)
+- Third-party scripts off until the user opts in
+
+<!-- Notes: (≈1.5 min) Art. 25(1) is "by design": appropriate technical and organisational measures from the moment you determine the means of processing, e.g. pseudonymisation and minimisation. Art. 25(2) is "by default": by default only the personal data necessary for each specific purpose is processed, and personal data is not made accessible to an indefinite number of people without the individual's intervention. Practical examples: a new user profile is not public until the user chooses so; an analytics event uses a random ID rather than the email address; a feature that shares location is off until switched on. Ask "what is the least data this feature could work with?" in the design review, not after the code is written. -->
+
+---
+
+## Transparency: tell people at the point of collection
+
+- Art. 13: inform people **when** you collect their data
+- Who you are, purpose, legal basis, retention, recipients, their rights
+- Plain language: no legal maze
+- Link the privacy notice **next to the form**
+
+```html
+<p>We use your email only to send the newsletter.
+  <a href="/privacy#newsletter">How we handle your data</a></p>
+```
+
+<!-- Notes: (≈1.5 min) Art. 13 lists what the privacy notice must contain when data is collected directly from the person: identity and contact details of the controller (and DPO if there is one), purposes and legal basis, legitimate interests if relied on, recipients (e.g. your email provider), transfers outside the EU, retention period, the rights (access, rectification, erasure, restriction, objection, portability, withdrawing consent, complaining to the supervisory authority). Art. 12 requires it to be concise, transparent, intelligible and in clear and plain language. Developer part: a short layered explanation right at the form, linked to the full notice. Note the accessibility link: the explanation and link must be readable and reachable like any other content. -->
+
+---
+
+## Security: protect what you collect
+
+- HTTPS everywhere (+ HSTS)
+- Passwords: Argon2id or bcrypt, never plain text, MD5 or SHA-1
+- Parameterised queries; validate input; escape output
+- Least privilege for database users and API keys
+- Secrets out of the repo; dependencies kept up to date
+
+<!-- Notes: (≈1.5 min) Art. 32 requires security "appropriate to the risk", taking into account the state of the art; it names pseudonymisation and encryption, ongoing confidentiality/integrity/availability, the ability to restore after an incident, and regular testing. For web developers that translates into the OWASP basics: TLS with HSTS, slow salted password hashing (OWASP's Password Storage Cheat Sheet recommends Argon2id, with bcrypt for legacy systems), prepared statements against SQL injection, output escaping against XSS, a database user that can only do what the app needs, secrets in environment variables or a vault instead of Git. If it goes wrong: a personal data breach must usually be reported to the supervisory authority within 72 hours (Art. 33), so logging and an incident plan are part of security too. -->
 
 ---
 
 ## Cookie consent done right
+
+![bg contain right:38% Consent dialog: analytics and marketing off by default, Reject all and Accept all equally prominent](./assets/cookie-consent-good.png)
 
 - No non-essential cookies or trackers **before** consent
 - No pre-ticked boxes: consent is an active choice
@@ -252,6 +332,8 @@ Then point out what it misses: alt="image" passes the automated check but is mea
 ---
 
 ## Where accessibility meets privacy
+
+![bg contain right:38% Bad banner with faint reject link and hidden focused link, versus good banner with equal buttons and visible focus](./assets/cookie-banner-accessibility.png)
 
 The cookie banner itself must be accessible:
 
@@ -289,7 +371,6 @@ ul { font-size: 24px; }
 - Pairs or groups of 3
 - 12 min: write the skill
 - 8 min: run it on the demo page
-- 5 min: compare with answer key
 - 5 min: debrief
 
 </div>
@@ -301,8 +382,11 @@ name: web-compliance-audit
 description: Audit an HTML page for WCAG 2.2 AA
   and GDPR issues before launch.
 ---
+
 # Web compliance audit
+
 ## Steps
+
 1. Read the HTML (and CSS if provided).
 2. Check accessibility: <fill in — alt text,
    labels, contrast, headings, focus, lang...>
@@ -310,7 +394,9 @@ description: Audit an HTML page for WCAG 2.2 AA
    requests, consent banner, form fields...>
 4. Flag anything you cannot verify from code
    alone as "needs human check".
+
 ## Output
+
 A table: Issue | Location | WCAG criterion or
 GDPR article | Severity | Suggested fix
 ```
@@ -321,6 +407,47 @@ GDPR article | Severity | Suggested fix
 <!-- Notes: (≈30 min total, this slide stays up during work) Students fill in the checklists in steps 2 and 3 using what they learned today: be specific ("every <img> has an alt attribute; flag alt values like 'image' or file names") rather than vague ("check images").
 No API budget? Option A — the instructor runs one or two groups' skills live with a real model. Option B — students use any free tier they have access to. Option C — groups swap skills and execute another group's skill BY HAND as a checklist on the demo page; this tests how clear and complete the instructions are, which is exactly what a model needs too.
 After 8 minutes of running, hand out (or show) the answer key and let groups score their skill: what did it find, what did it miss, what did it get wrong? -->
+
+---
+
+<style scoped>
+section { font-size: 21px; }
+h3 { margin-bottom: 4px; }
+</style>
+
+## Sources for your skill
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div>
+
+### Accessibility (WCAG 2.2)
+
+- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) — every criterion, filterable to AA
+- [Understanding WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/) — intent and failure examples
+- [W3C Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/) — a first-pass review
+- [WebAIM WCAG 2 Checklist](https://webaim.org/standards/wcag/checklist) — plain-language checks
+- [The A11Y Project Checklist](https://www.a11yproject.com/checklist/)
+- [axe-core rule list](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md) — what tools check automatically
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+
+</div>
+<div>
+
+### Privacy (GDPR)
+
+- [GDPR full text (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) — the official source
+- [gdpr-info.eu](https://gdpr-info.eu/) — the same text, article by article
+- [EDPB Guidelines 05/2020 on consent](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en) — what "freely given" means
+
+### Writing the skill
+
+- [Agent Skills specification](https://agentskills.io/specification) — `SKILL.md` format
+- [Claude Agent Skills overview](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
+
+</div>
+</div>
+
+<!-- Notes: (show during the 12-minute writing phase) Students should cite the criterion or article number in each checklist item, so the skill's output can name it in the "WCAG criterion or GDPR article" column. Steer them to the Quick Reference and WebAIM checklist for accessibility, and to Articles 5 (principles, incl. minimisation), 6 (lawful basis), 7 (consent), 13 (transparency), 25 (privacy by design) and 32 (security), plus the EDPB consent guidelines for privacy. The axe-core rule list is a good reminder of what automated tools already catch, so the skill can focus on what they don't. Point out that the agent skills format is an open standard, so the same SKILL.md works with several agents. -->
 
 ---
 
