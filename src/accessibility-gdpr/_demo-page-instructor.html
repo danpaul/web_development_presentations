@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!-- INSTRUCTOR COPY. Every planted issue is marked with an ISSUE comment. The student copy is assets/demo-page.html (same page, no comments). Bakkerij Zonnestraal is a fictional bakery. Replace VIDEO_ID in the iframe with any YouTube video id if you want the embed to play; the requests to YouTube happen either way. -->
+<!-- ISSUE 1: no lang attribute on <html> (WCAG 3.1.1) -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bakkerij Zonnestraal – Fresh bread in Haarlem</title>
+    <!-- ISSUE 11: Google Fonts loaded from Google's CDN (visitor IP sent to Google) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- ISSUE 13: analytics script runs before any consent (placeholder URL, no real tracker) -->
+    <script async src="https://analytics.example.com/track.js"></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Merriweather", Georgia, serif;
+        color: #2b1d0e;
+        background: #ffffff;
+        line-height: 1.6;
+      }
+      /* ISSUE 6: focus outline removed with no replacement (WCAG 2.4.7) */
+      *:focus {
+        outline: none;
+      }
+      a {
+        color: #8a4b08;
+      }
+      .cookie-banner {
+        background: #fff3d6;
+        border-bottom: 2px solid #8a4b08;
+        padding: 12px 24px;
+      }
+      .cookie-banner button {
+        font: inherit;
+        background: #8a4b08;
+        color: #ffffff;
+        border: 0;
+        padding: 8px 20px;
+        cursor: pointer;
+      }
+      /* ISSUE 10: sticky header with no scroll-padding: focused elements scroll under it (WCAG 2.4.11) */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fff3d6;
+        border-bottom: 2px solid #8a4b08;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        min-height: 100px;
+        box-sizing: border-box;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+      }
+      /* ISSUE 9: icon buttons are 16x16 px (WCAG 2.5.8) */
+      .icon-btn {
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #8a4b08;
+        cursor: pointer;
+      }
+      .icon-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      /* ISSUE 2: light grey text on white, contrast about 2.3:1 (WCAG 1.4.3) */
+      .tagline,
+      footer {
+        color: #aaaaaa;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .products img {
+        width: 100%;
+        height: auto;
+      }
+      /* ISSUE 7: visual heading made from a styled div */
+      .section-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 32px 0 8px;
+      }
+      .news {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .news article {
+        border: 1px solid #8a4b08;
+        padding: 16px;
+      }
+      .newsletter input {
+        display: block;
+        font: inherit;
+        padding: 8px;
+        margin-bottom: 12px;
+        width: 100%;
+        max-width: 360px;
+        border: 1px solid #2b1d0e;
+      }
+      .btn {
+        display: inline-block;
+        background: #8a4b08;
+        color: #ffffff;
+        padding: 8px 24px;
+        cursor: pointer;
+      }
+      footer {
+        text-align: center;
+        padding: 24px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ISSUE 14: cookie banner with pre-ticked "Marketing" box and only "Accept all" (no equal Reject) -->
+    <div class="cookie-banner" id="cookie-banner">
+      <p>
+        <strong>We use cookies</strong> to give you the best experience on our
+        website.
+      </p>
+      <p>
+        <input type="checkbox" id="c-necessary" checked disabled />
+        <label for="c-necessary">Necessary</label>
+        &nbsp;
+        <input type="checkbox" id="c-marketing" checked />
+        <label for="c-marketing">Marketing</label>
+      </p>
+      <button type="button" onclick="acceptCookies()">Accept all</button>
+    </div>
+
+    <header>
+      <h1>Bakkerij Zonnestraal</h1>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#products">Bread</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div>
+        <!-- ISSUE 9: icon-only buttons with no accessible name (WCAG 4.1.2) -->
+        <button type="button" class="icon-btn">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <line x1="11" y1="11" x2="15" y2="15" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M1 2h3l2 9h8l2-6H5" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="7" cy="14" r="1.5" fill="currentColor" />
+            <circle cx="13" cy="14" r="1.5" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <!-- ISSUE 3: informative image with no alt attribute (WCAG 1.1.1) -->
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 320'%3E%3Crect width='960' height='320' fill='%23f6d98b'/%3E%3Cellipse cx='480' cy='200' rx='260' ry='90' fill='%23b8732e'/%3E%3Cpath d='M300 190 q40 -40 80 0 M400 170 q40 -40 80 0 M500 170 q40 -40 80 0 M600 190 q40 -40 80 0' stroke='%23f6d98b' stroke-width='10' fill='none'/%3E%3C/svg%3E"
+          width="960"
+          height="320"
+        />
+        <p class="tagline">
+          Fresh sourdough, baked every morning since 1987 in the heart of
+          Haarlem.
+        </p>
+      </section>
+
+      <!-- ISSUE 7: heading level skips from h1 to h3 (WCAG 1.3.1) -->
+      <h3 id="products">Fresh from the oven</h3>
+      <div class="products">
+        <div>
+          <!-- ISSUE 3: alt="image" is meaningless (WCAG 1.1.1) -->
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'%3E%3Crect width='220' height='140' fill='%23fff3d6'/%3E%3Cellipse cx='110' cy='80' rx='80' ry='40' fill='%23a0622a'/%3E%3C/svg%3E"
+            alt="image"
+            width="220"
+            height="140"
+          />
+          <p><strong>Sourdough loaf</strong> – € 4,50</p>
+        </div>
+        <div>
+          <p><strong>Spelt bread</strong> – € 4,95</p>
+          <p>Made with Dutch spelt flour and a long, slow rise.</p>
+        </div>
+        <div>
+          <p><strong>Cinnamon rolls</strong> – € 2,25</p>
+          <p>Baked on Saturdays only. Come early!</p>
+        </div>
+      </div>
+
+      <!-- ISSUE 7: visual heading made from a styled div instead of a real heading (WCAG 1.3.1) -->
+      <div class="section-title" id="story">Our story</div>
+      <p>
+        Bakkerij Zonnestraal started as a small family bakery. Today we still
+        bake by hand, with organic flour and no additives. Watch how we make our
+        sourdough:
+      </p>
+      <!-- ISSUE 12: YouTube embed loads immediately (not click-to-load, not youtube-nocookie.com) -->
+      <iframe
+        width="560"
+        height="315"
+        style="max-width: 100%"
+        src="https://www.youtube.com/embed/VIDEO_ID"
+        title="Video: how we bake our sourdough"
+        allowfullscreen
+      ></iframe>
+
+      <h3 id="news">News</h3>
+      <div class="news">
+        <article>
+          <h4>New: rye and walnut bread</h4>
+          <p>Our newest loaf combines dark rye with roasted walnuts.</p>
+          <!-- ISSUE 8: "Read more" link with no context (WCAG 2.4.4) -->
+          <a href="#news">Read more</a>
+        </article>
+        <article>
+          <h4>Christmas opening hours</h4>
+          <p>We are open on 24 December until 16:00.</p>
+          <!-- ISSUE 8: "Read more" link with no context (WCAG 2.4.4) -->
+          <a href="#news">Read more</a>
+        </article>
+        <article>
+          <h4>Baking workshop in January</h4>
+          <p>Learn to bake your own sourdough with our head baker.</p>
+          <!-- ISSUE 8: "Read more" link with no context (WCAG 2.4.4) -->
+          <a href="#news">Read more</a>
+        </article>
+      </div>
+
+      <h3 id="newsletter">Newsletter</h3>
+      <p>Get our weekly specials in your inbox.</p>
+      <!-- ISSUE 16: no link to a privacy notice near the form (GDPR Art. 13) -->
+      <form class="newsletter" onsubmit="subscribe(); return false;">
+        <!-- ISSUE 4: inputs have a placeholder only, no <label> (WCAG 1.3.1, 3.3.2, 4.1.2) -->
+        <input type="email" name="email" placeholder="Email address" />
+        <!-- ISSUE 15: date of birth and phone number not needed for a newsletter (GDPR Art. 5(1)(c)) -->
+        <input type="text" name="dob" placeholder="Date of birth" />
+        <input type="tel" name="phone" placeholder="Phone number" />
+        <!-- ISSUE 5: "Submit" is a div with onclick: not focusable or keyboard operable (WCAG 2.1.1, 4.1.2) -->
+        <div class="btn" onclick="subscribe()">Submit</div>
+      </form>
+    </main>
+
+    <footer>
+      <p>
+        Bakkerij Zonnestraal · Haarlem · Open Tue–Sat 7:00–17:00
+      </p>
+    </footer>
+
+    <script>
+      function acceptCookies() {
+        document.getElementById("cookie-banner").hidden = true;
+      }
+      function subscribe() {
+        alert("Thank you for subscribing!");
+      }
+    </script>
+  </body>
+</html>
